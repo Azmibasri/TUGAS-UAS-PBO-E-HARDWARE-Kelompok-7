@@ -1,9 +1,39 @@
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Kelas {@code MainFrame} merepresentasikan jendela antarmuka utama (dashboard)
+ * pada Sistem Manajemen Toko Elektronik setelah pengguna berhasil login.
+ * <p>
+ * Jendela ini menampilkan informasi pengguna yang sedang aktif, tombol logout,
+ * serta navigasi tab untuk mengakses modul Stok Barang, Transaksi Kasir,
+ * dan Kelola Akun (khusus pengguna dengan hak akses Admin).
+ * </p>
+ *
+ * @author Kelompok 7
+ * @version 1.0
+ */
 public class MainFrame extends JFrame {
+
+    /**
+     * Objek akun pengguna yang sedang masuk (login) pada sesi aktif.
+     */
     private final Akun akunAktif;
 
+    /**
+     * Membangun dan menginisialisasi jendela {@code MainFrame} beserta seluruh
+     * komponen antarmuka grafisnya.
+     * <p>
+     * Konstruktor ini mengatur tata letak header (judul aplikasi, informasi akun
+     * aktif,
+     * dan aksi logout) serta panel tab utama. Tab {@code Kelola Akun} hanya akan
+     * ditambahkan apabila peran ({@code role}) dari {@code akunAktif} adalah
+     * {@code "Admin"}.
+     * </p>
+     *
+     * @param akunAktif objek {@link Akun} milik pengguna yang berhasil
+     *                  terautentikasi
+     */
     public MainFrame(Akun akunAktif) {
         this.akunAktif = akunAktif;
 
