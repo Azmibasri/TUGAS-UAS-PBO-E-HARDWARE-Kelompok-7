@@ -45,7 +45,7 @@ public class AdminDriver extends Driver {
         // Buat Invoice dan masukkan ke riwayat selesai Customer
         String noInv = "INV-" + System.currentTimeMillis();
         Invoice inv = new Invoice(noInv, t, t.pembayaran);
-        t.akun.invoiceSelesai.add(inv);
+        t.akun.getInvoiceSelesai().add(inv);
 
         return inv;
     }

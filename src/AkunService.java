@@ -4,10 +4,10 @@ import java.util.List;
 public class AkunService {
     private static final List<Akun> daftarAkun = new ArrayList<>();
 
+    // Di dalam static block AkunService.java:
     static {
-        // Akun bawaan untuk pengujian awal
-        daftarAkun.add(new Akun("AKN-01", "admin", "admin123", "Budi Santoso", "Admin"));
-        daftarAkun.add(new Akun("AKN-02", "kasir1", "kasir123", "Siti Aminah", "Kasir"));
+        daftarAkun.add(new Admin("ADM-01", "admin", "admin123", "Budi Santoso"));
+        daftarAkun.add(new Customer("CST-01", "customer1", "cust123", "Siti Aminah"));
     }
 
     public static Akun validasiLogin(String username, String password) {

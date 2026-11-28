@@ -26,7 +26,7 @@ public class Invoice {
         sb.append("=== INVOICE E-HARDWARE ===\n");
         sb.append("No. Invoice : ").append(nomorInvoice).append("\n");
         sb.append("Tanggal     : ").append(tanggalCetak).append("\n");
-        sb.append("Pelanggan   : ").append(transaksi.akun.id).append("\n");
+        sb.append("Pelanggan   : ").append(transaksi.akun.getIdAkun()).append("\n");
         sb.append("--------------------------\n");
         for (Barang b : transaksi.barang) {
             sb.append("- ").append(b.getNamaBarang())

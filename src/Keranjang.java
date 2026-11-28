@@ -29,4 +29,7 @@ public class Keranjang {
         }
         return total;
     }
+    public ArrayList<Barang> getBarang() {
+        return barang;
+    }
 }

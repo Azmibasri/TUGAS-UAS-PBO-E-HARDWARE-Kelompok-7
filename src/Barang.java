@@ -34,6 +34,10 @@ public class Barang {
         return idBarang + ";" + namaBarang + ";" + kategori + ";" + harga + ";" + stok;
     }
 
+    public String getNama() {
+    return namaBarang;
+    }
+
     @Override
     public String toString() {
         return namaBarang + " (" + kategori + ") - Rp" + harga;

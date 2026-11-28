@@ -15,9 +15,8 @@ public class Customer extends Akun {
      * @param username Username untuk login
      * @param password Password untuk login
      */
-    public Customer(String id, String username, String password) {
-        // Sesuaikan parameter super() dengan konstruktor Akun buatan temanmu
-        super(id, username, password);
+    public Customer(String id, String username, String password, String namaLengkap) {
+        super(id, username, password, namaLengkap, "Customer");
         this.keranjang = new Keranjang();
         this.invoiceSelesai = new ArrayList<>();
     }

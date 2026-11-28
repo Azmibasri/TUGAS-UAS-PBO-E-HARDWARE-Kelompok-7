@@ -1,0 +1,5 @@
+BRG-01;Kulkas 2 Pintu LG;Pendingin;3450000.0;10
+BRG-02;Mesin Cuci Samsung Front Load;Kebersihan;4200000.0;7
+BRG-03;Smart TV LED 43 Inch Sony;Hiburan;4850000.0;5
+BRG-04;Air Fryer Philips Digital;Dapur;1150000.0;15
+BRG-05;AC Split 1 PK Daikin;Pendingin;3900000.0;8
