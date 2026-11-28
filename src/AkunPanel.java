@@ -2,13 +2,56 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
+/**
+ * Kelas {@code AkunPanel} merepresentasikan panel antarmuka pengguna untuk
+ * mengelola data akun pegawai pada Sistem Manajemen Toko Elektronik.
+ * <p>
+ * Panel ini menyediakan formulir penambahan akun baru (ID akun, nama lengkap,
+ * username, password, dan hak akses/role) di sisi kiri serta tabel daftar akun
+ * yang telah terdaftar di sisi tengah lengkap dengan fitur penghapusan akun.
+ * </p>
+ *
+ * @author Kelompok 7
+ * @version 1.0
+ */
 public class AkunPanel extends JPanel {
+
+    /**
+     * Komponen input teks untuk ID akun, username, dan nama lengkap pegawai.
+     */
     private JTextField txtId, txtUsername, txtNama;
+
+    /**
+     * Komponen input kata sandi untuk password akun baru.
+     */
     private JPasswordField txtPassword;
+
+    /**
+     * Komponen dropdown untuk memilih peran ({@code Role}) akun, seperti Admin atau
+     * Kasir.
+     */
     private JComboBox<String> cmbRole;
+
+    /**
+     * Model data tabel yang mengatur baris dan kolom pada daftar akun terdaftar.
+     */
     private DefaultTableModel tableModel;
+
+    /**
+     * Komponen tabel untuk menampilkan daftar seluruh akun yang tersimpan di
+     * sistem.
+     */
     private JTable tblAkun;
 
+    /**
+     * Membangun dan menginisialisasi {@code AkunPanel} beserta seluruh komponen
+     * formulir input dan tabel daftar akun.
+     * <p>
+     * Konstruktor ini mengatur tata letak menggunakan {@link BorderLayout},
+     * mendaftarkan event listener pada tombol {@code Simpan Akun} dan
+     * {@code Hapus Terpilih}, serta memuat data akun awal ke dalam tabel.
+     * </p>
+     */
     public AkunPanel() {
         setLayout(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -66,6 +109,18 @@ public class AkunPanel extends JPanel {
         refreshTabel();
     }
 
+    /**
+     * Menambahkan pasangan label dan komponen input ke dalam panel formulir
+     * menggunakan tata letak {@link GridBagLayout}.
+     *
+     * @param panel objek {@link JPanel} tujuan tempat komponen ditambahkan
+     * @param gbc   objek {@link GridBagConstraints} untuk mengatur posisi dan
+     *              proporsi kolom
+     * @param row   indeks baris penempatan komponen pada grid
+     * @param label teks keterangan yang ditampilkan pada komponen {@link JLabel}
+     * @param field komponen input ({@link JComponent}) yang diletakkan di sebelah
+     *              label
+     */
     private void tambahField(JPanel panel, GridBagConstraints gbc, int row, String label, JComponent field) {
         gbc.gridx = 0;
         gbc.gridy = row;
@@ -77,6 +132,15 @@ public class AkunPanel extends JPanel {
         panel.add(field, gbc);
     }
 
+    /**
+     * Memvalidasi input formulir dan menyimpan data akun baru melalui
+     * {@link AkunService#tambahAkun(Akun)}.
+     * <p>
+     * Jika terdapat kolom yang kosong atau username sudah terdaftar, pesan
+     * peringatan/kesalahan akan ditampilkan. Apabila berhasil, tabel diperbarui
+     * dan seluruh kolom input dikosongkan kembali.
+     * </p>
+     */
     private void prosesTambahAkun() {
         String id = txtId.getText().trim();
         String nama = txtNama.getText().trim();
@@ -102,6 +166,14 @@ public class AkunPanel extends JPanel {
         }
     }
 
+    /**
+     * Menghapus akun yang dipilih pengguna pada {@link #tblAkun} melalui
+     * {@link AkunService#hapusAkun(String)} dan memperbarui tampilan tabel.
+     * <p>
+     * Apabila belum ada baris yang dipilih pada tabel, dialog pemberitahuan
+     * akan ditampilkan kepada pengguna.
+     * </p>
+     */
     private void prosesHapusAkun() {
         int selectedRow = tblAkun.getSelectedRow();
         if (selectedRow == -1) {
@@ -113,6 +185,10 @@ public class AkunPanel extends JPanel {
         refreshTabel();
     }
 
+    /**
+     * Memuat ulang seluruh data akun dari {@link AkunService#getSemuaAkun()}
+     * ke dalam {@link #tableModel} agar tampilan tabel selalu sinkron.
+     */
     private void refreshTabel() {
         tableModel.setRowCount(0);
         for (Akun a : AkunService.getSemuaAkun()) {
