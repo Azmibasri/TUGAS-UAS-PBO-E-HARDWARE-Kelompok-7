@@ -149,23 +149,6 @@ BRG-02;Mesin Cuci Samsung Front Load;Kebersihan;4200000.0;7
 
 Perubahan barang melalui menu Admin langsung memperbarui file tersebut.
 
-## Akun dan Kontribusi Kelompok
-
-Anggota yang tidak memiliki kontribusi harus dicoret dengan warna merah pada bagian nama atau dokumentasi presentasi.
-
-## Pengumpulan Tugas
-
-- Tugas dikumpulkan paling lambat **10 Desember 2026 pukul 11.00 sebelum masuk lab**.
-- Classroom menerima file ZIP berisi:
-  - seluruh source code;
-  - file `.txt` yang berisi barang yang dijual;
-  - link GitHub;
-  - bukti bahwa file teks terkoneksi sebagai database aplikasi.
-- Source code juga harus diunggah ke GitHub.
-
-Repository GitHub:
-
-<https://github.com/Azmibasri/TUGAS-UAS-PBO-E-HARDWARE-Kelompok-7>
 
 ## Kriteria Penilaian
 
