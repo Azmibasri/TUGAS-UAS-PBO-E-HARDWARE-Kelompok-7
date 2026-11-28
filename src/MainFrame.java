@@ -40,6 +40,31 @@ public class MainFrame extends JFrame {
         // Navigasi Tab Utama (Tempat menggabungkan modul anggota kelompok)
         JTabbedPane tabbedPane = new JTabbedPane();
 
+        if ("Admin".equalsIgnoreCase(akunAktif.getRole())) {
+            // Placeholder untuk modul Admin (Bagian Azmi)
+            JPanel panelBarang = new JPanel(new BorderLayout());
+            panelBarang.add(new JLabel("Area Modul Stok & Data Peralatan Elektronik", SwingConstants.CENTER));
+
+            JPanel panelTransaksi = new JPanel(new BorderLayout());
+            panelTransaksi.add(new JLabel("Area Modul Kasir & Transaksi Penjualan", SwingConstants.CENTER));
+
+            tabbedPane.addTab("Stok Barang", panelBarang);
+            tabbedPane.addTab("Transaksi Kasir", panelTransaksi);
+            tabbedPane.addTab("Kelola Akun", new AkunPanel());
+        } else {
+            // Modul Pelanggan / Customer (Bagian Khisal)
+            Customer customerAktif = (akunAktif instanceof Customer)
+                    ? (Customer) akunAktif
+                    : new Customer(akunAktif.getId(), akunAktif.getNamaLengkap(), "");
+
+            // Sesuaikan pengambilan ListBarang & daftarTransaksi dengan class penyimpanan data tim
+            ListBarang listBarang = new ListBarang(); 
+            Customer_driver customerDriver = new Customer_driver(customerAktif, listBarang);
+            CustomerPanel customerPanel = new CustomerPanel(customerDriver, DataStore.daftarTransaksi);
+
+            tabbedPane.addTab("Belanja & Keranjang", customerPanel);
+        }
+
         // Placeholder untuk modul anggota tim lain
         JPanel panelBarang = new JPanel(new BorderLayout());
         panelBarang.add(new JLabel("Area Modul Stok & Data Peralatan Elektronik", SwingConstants.CENTER));
