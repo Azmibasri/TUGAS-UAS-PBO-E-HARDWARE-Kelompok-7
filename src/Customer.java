@@ -14,6 +14,7 @@ public class Customer extends Akun {
      * @param id       ID unik pelanggan
      * @param username Username untuk login
      * @param password Password untuk login
+     * @param namaLengkap nama lengkap pelanggan
      */
     public Customer(String id, String username, String password, String namaLengkap) {
         super(id, username, password, namaLengkap, "Customer");
@@ -21,18 +22,38 @@ public class Customer extends Akun {
         this.invoiceSelesai = new ArrayList<>();
     }
 
+    /**
+     * Mengambil keranjang milik pelanggan.
+     *
+     * @return keranjang pelanggan
+     */
     public Keranjang getKeranjang() {
         return keranjang;
     }
 
+    /**
+     * Mengatur keranjang milik pelanggan.
+     *
+     * @param keranjang keranjang baru
+     */
     public void setKeranjang(Keranjang keranjang) {
         this.keranjang = keranjang;
     }
 
+    /**
+     * Mengambil riwayat invoice yang telah selesai.
+     *
+     * @return daftar invoice selesai
+     */
     public ArrayList<Invoice> getInvoiceSelesai() {
         return invoiceSelesai;
     }
 
+    /**
+     * Mengatur daftar riwayat invoice yang telah selesai.
+     *
+     * @param invoiceSelesai daftar invoice baru
+     */
     public void setInvoiceSelesai(ArrayList<Invoice> invoiceSelesai) {
         this.invoiceSelesai = invoiceSelesai;
     }

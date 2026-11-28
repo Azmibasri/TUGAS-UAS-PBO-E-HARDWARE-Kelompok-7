@@ -1,10 +1,16 @@
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Jendela login pengguna aplikasi E-HARDWARE.
+ */
 public class LoginFrame extends JFrame {
     private JTextField txtUsername;
     private JPasswordField txtPassword;
 
+    /**
+     * Membuat dan menampilkan komponen formulir login.
+     */
     public LoginFrame() {
         setTitle("Login - Sistem Manajemen Toko Elektronik");
         setSize(380, 230);
@@ -46,6 +52,9 @@ public class LoginFrame extends JFrame {
         add(panel);
     }
 
+    /**
+     * Memvalidasi kredensial dan membuka jendela utama jika berhasil.
+     */
     private void prosesLogin() {
         String user = txtUsername.getText().trim();
         String pass = new String(txtPassword.getPassword()).trim();

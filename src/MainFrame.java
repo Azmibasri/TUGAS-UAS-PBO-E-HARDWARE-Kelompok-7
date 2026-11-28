@@ -1,9 +1,17 @@
 import java.awt.*;
 import javax.swing.*;
 
+/**
+ * Jendela utama aplikasi dengan tab yang disesuaikan berdasarkan peran akun.
+ */
 public class MainFrame extends JFrame {
     private final Akun akunAktif;
 
+    /**
+     * Membuat jendela utama untuk akun yang telah login.
+     *
+     * @param akunAktif akun pengguna yang sedang aktif
+     */
     public MainFrame(Akun akunAktif) {
         this.akunAktif = akunAktif;
 

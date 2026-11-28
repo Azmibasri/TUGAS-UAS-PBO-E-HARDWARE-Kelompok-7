@@ -2,6 +2,9 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
+/**
+ * Panel untuk menambah, menghapus, dan melihat akun pegawai.
+ */
 public class AkunPanel extends JPanel {
     private JTextField txtId, txtUsername, txtNama;
     private JPasswordField txtPassword;
@@ -9,6 +12,9 @@ public class AkunPanel extends JPanel {
     private DefaultTableModel tableModel;
     private JTable tblAkun;
 
+    /**
+     * Membuat panel pengelolaan akun pegawai.
+     */
     public AkunPanel() {
         setLayout(new BorderLayout(12, 12));
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
@@ -47,6 +53,13 @@ public class AkunPanel extends JPanel {
         // Panel Tabel Daftar Akun (Tengah)
         String[] kolom = { "ID Akun", "Nama Lengkap", "Username", "Role" };
         tableModel = new DefaultTableModel(kolom, 0) {
+            /**
+             * Menentukan apakah sel tabel dapat diedit langsung.
+             *
+             * @param row indeks baris
+             * @param column indeks kolom
+             * @return selalu {@code false}
+             */
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -66,6 +79,15 @@ public class AkunPanel extends JPanel {
         refreshTabel();
     }
 
+    /**
+     * Menempatkan label dan komponen input pada satu baris formulir.
+     *
+     * @param panel panel formulir
+     * @param gbc batasan tata letak yang digunakan
+     * @param row indeks baris formulir
+     * @param label teks label komponen
+     * @param field komponen input
+     */
     private void tambahField(JPanel panel, GridBagConstraints gbc, int row, String label, JComponent field) {
         gbc.gridx = 0;
         gbc.gridy = row;
@@ -77,6 +99,9 @@ public class AkunPanel extends JPanel {
         panel.add(field, gbc);
     }
 
+    /**
+     * Memvalidasi input dan menambahkan akun pegawai.
+     */
     private void prosesTambahAkun() {
         String id = txtId.getText().trim();
         String nama = txtNama.getText().trim();
@@ -102,6 +127,9 @@ public class AkunPanel extends JPanel {
         }
     }
 
+    /**
+     * Menghapus akun yang dipilih pada tabel.
+     */
     private void prosesHapusAkun() {
         int selectedRow = tblAkun.getSelectedRow();
         if (selectedRow == -1) {
@@ -113,6 +141,9 @@ public class AkunPanel extends JPanel {
         refreshTabel();
     }
 
+    /**
+     * Memuat ulang tabel akun dari layanan akun.
+     */
     private void refreshTabel() {
         tableModel.setRowCount(0);
         for (Akun a : AkunService.getSemuaAkun()) {

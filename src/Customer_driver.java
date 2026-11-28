@@ -33,7 +33,7 @@ public class Customer_driver extends Driver {
      *
      * @param item   Barang yang dipilih
      * @param jumlah Jumlah barang yang dibeli
-     * @throws IllegalArgumentException jika barang null atau jumlah <= 0
+     * @throws IllegalArgumentException jika barang null atau jumlah &lt;= 0
      * @throws Exception                jika stok barang tidak mencukupi
      */
     public void tambahKeKeranjang(Barang item, int jumlah) throws Exception {
@@ -85,10 +85,40 @@ public class Customer_driver extends Driver {
     }
 
     // Getter & Setter
+    /**
+     * Mengambil akun pelanggan yang dikelola driver ini.
+     *
+     * @return akun pelanggan
+     */
     public Customer getAkun() { return akun; }
+    /**
+     * Mengatur akun pelanggan yang dikelola driver ini.
+     *
+     * @param akun akun pelanggan
+     */
     public void setAkun(Customer akun) { this.akun = akun; }
+    /**
+     * Mengambil transaksi terakhir yang dibuat melalui driver ini.
+     *
+     * @return transaksi terakhir, atau {@code null} jika belum ada
+     */
     public Transaksi getTransaksi() { return transaksi; }
+    /**
+     * Mengatur transaksi yang dikelola driver ini.
+     *
+     * @param transaksi transaksi baru
+     */
     public void setTransaksi(Transaksi transaksi) { this.transaksi = transaksi; }
+    /**
+     * Mengambil katalog barang yang digunakan driver.
+     *
+     * @return katalog barang
+     */
     public ListBarang getBarang() { return barang; }
+    /**
+     * Mengatur katalog barang yang digunakan driver.
+     *
+     * @param barang katalog barang baru
+     */
     public void setBarang(ListBarang barang) { this.barang = barang; }
 }

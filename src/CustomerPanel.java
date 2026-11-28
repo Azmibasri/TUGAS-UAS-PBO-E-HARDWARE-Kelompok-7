@@ -57,6 +57,8 @@ public class CustomerPanel extends JPanel {
 
     /**
      * Membangun tampilan Tab 1 yang berisi Katalog Barang (kiri) dan Keranjang + Checkout (kanan).
+     *
+     * @return panel katalog dan keranjang
      */
     private JPanel buatPanelKatalogDanKeranjang() {
         JPanel panelUtama = new JPanel(new BorderLayout(10, 10));
@@ -68,6 +70,13 @@ public class CustomerPanel extends JPanel {
 
         String[] kolomKatalog = {"ID", "Nama Barang", "Harga (Rp)", "Stok"};
         modelKatalog = new DefaultTableModel(kolomKatalog, 0) {
+            /**
+             * Menentukan apakah sel tabel dapat diedit langsung.
+             *
+             * @param row indeks baris
+             * @param column indeks kolom
+             * @return selalu {@code false}
+             */
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -97,6 +106,13 @@ public class CustomerPanel extends JPanel {
 
         String[] kolomKeranjang = {"Nama Barang", "Harga Satuan (Rp)"};
         modelKeranjang = new DefaultTableModel(kolomKeranjang, 0) {
+            /**
+             * Menentukan apakah sel tabel dapat diedit langsung.
+             *
+             * @param row indeks baris
+             * @param column indeks kolom
+             * @return selalu {@code false}
+             */
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -141,6 +157,8 @@ public class CustomerPanel extends JPanel {
 
     /**
      * Membangun tampilan Tab 2 yang berisi tabel History Invoice dan detail struknya.
+     *
+     * @return panel riwayat belanja
      */
     private JPanel buatPanelHistoryBelanja() {
         JPanel panelHistory = new JPanel(new BorderLayout(10, 10));
@@ -149,6 +167,13 @@ public class CustomerPanel extends JPanel {
         // Tabel Daftar Invoice Selesai
         String[] kolomHistory = {"ID Invoice", "Metode Pembayaran", "Jumlah Item", "Total Bayar (Rp)"};
         modelHistory = new DefaultTableModel(kolomHistory, 0) {
+            /**
+             * Menentukan apakah sel tabel dapat diedit langsung.
+             *
+             * @param row indeks baris
+             * @param column indeks kolom
+             * @return selalu {@code false}
+             */
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -232,6 +257,9 @@ public class CustomerPanel extends JPanel {
 
     /**
      * Factory sederhana untuk instansiasi subclass Pembayaran (Polymorphism).
+     *
+     * @param pilihan nama metode pembayaran
+     * @return objek metode pembayaran yang sesuai
      */
     private Pembayaran buatObjekPembayaran(String pilihan) {
         String idBayar = "PAY-" + System.currentTimeMillis();

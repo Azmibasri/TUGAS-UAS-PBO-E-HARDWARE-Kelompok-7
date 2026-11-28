@@ -11,6 +11,12 @@ public class AdminTransaksiPanel extends JPanel {
     private DefaultTableModel tableModel;
     private JTable tblTransaksi;
 
+    /**
+     * Membuat panel untuk melihat dan mengonfirmasi transaksi pelanggan.
+     *
+     * @param adminDriver driver administrator
+     * @param barangPanel panel katalog yang disegarkan setelah transaksi diterima
+     */
     public AdminTransaksiPanel(AdminDriver adminDriver, AdminBarangPanel barangPanel) {
         this.adminDriver = adminDriver;
         this.barangPanel = barangPanel;
@@ -21,6 +27,13 @@ public class AdminTransaksiPanel extends JPanel {
 
         String[] kolom = {"No", "ID Pelanggan", "Jumlah Item", "Total Harga", "Metode Bayar", "Status"};
         tableModel = new DefaultTableModel(kolom, 0) {
+            /**
+             * Menentukan apakah sel tabel dapat diedit langsung.
+             *
+             * @param row indeks baris
+             * @param column indeks kolom
+             * @return selalu {@code false}
+             */
             @Override
             public boolean isCellEditable(int row, int column) { return false; }
         };
@@ -44,6 +57,9 @@ public class AdminTransaksiPanel extends JPanel {
         refreshTabel();
     }
 
+    /**
+     * Memvalidasi pilihan, menerima transaksi, dan menampilkan invoicenya.
+     */
     private void prosesTerimaTransaksi() {
         int row = tblTransaksi.getSelectedRow();
         if (row == -1) {
@@ -68,6 +84,9 @@ public class AdminTransaksiPanel extends JPanel {
         JOptionPane.showMessageDialog(this, new JScrollPane(areaStruk), "Invoice Berhasil Dicetak", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Memuat ulang tabel dari daftar transaksi.
+     */
     public void refreshTabel() {
         tableModel.setRowCount(0);
         int no = 1;

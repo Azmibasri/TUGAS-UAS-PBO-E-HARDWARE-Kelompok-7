@@ -8,32 +8,58 @@ public class ListBarang {
     private ArrayList<Barang> barang;
     private final String FILE_PATH = "database_barang.txt";
 
+    /**
+     * Membuat katalog barang dan memuat data yang tersimpan.
+     */
     public ListBarang() {
         this.barang = new ArrayList<>();
         muatDariFile();
     }
 
+    /**
+     * Mengambil daftar barang katalog.
+     *
+     * @return daftar barang
+     */
     public ArrayList<Barang> getBarang() {
         return barang;
     }
 
+    /**
+     * Menambahkan barang ke katalog dan menyimpan perubahan.
+     *
+     * @param b barang yang akan ditambahkan
+     */
     public void tambahBarang(Barang b) {
         barang.add(b);
         simpanKeFile();
     }
 
+    /**
+     * Menghapus barang berdasarkan indeks dan menyimpan perubahan.
+     *
+     * @param index indeks barang yang akan dihapus
+     * @throws IndexOutOfBoundsException jika indeks berada di luar daftar
+     */
     public void hapusBarang(int index) throws IndexOutOfBoundsException {
         barang.remove(index);
         simpanKeFile();
     }
 
+    /**
+     * Mengganti barang pada indeks tertentu dan menyimpan perubahan.
+     *
+     * @param index indeks barang yang akan diganti
+     * @param barangBaru data barang pengganti
+     * @throws IndexOutOfBoundsException jika indeks berada di luar daftar
+     */
     public void editBarang(int index, Barang barangBaru) throws IndexOutOfBoundsException {
         barang.set(index, barangBaru);
         simpanKeFile();
     }
 
     /**
-     * Menyimpan seluruh list barang ke file .txt
+     * Menyimpan seluruh daftar barang ke file teks.
      */
     public void simpanKeFile() {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_PATH))) {
@@ -47,7 +73,7 @@ public class ListBarang {
     }
 
     /**
-     * Membaca data awal barang elektronik dari file .txt
+     * Memuat data barang dari file teks ke dalam katalog.
      */
     public void muatDariFile() {
         File file = new File(FILE_PATH);

@@ -5,11 +5,22 @@ import java.time.format.DateTimeFormatter;
  * Merepresentasikan bukti transaksi (Invoice) resmi pada toko E-HARDWARE.
  */
 public class Invoice {
+    /** Nomor unik invoice. */
     public String nomorInvoice;
+    /** Waktu invoice dibuat dalam format tanggal dan jam. */
     public String tanggalCetak;
+    /** Transaksi yang dirangkum oleh invoice. */
     public Transaksi transaksi;
+    /** Metode pembayaran transaksi. */
     public Pembayaran pembayaran;
 
+    /**
+     * Membuat invoice untuk transaksi dengan waktu cetak saat ini.
+     *
+     * @param nomorInvoice nomor unik invoice
+     * @param transaksi transaksi yang dirangkum
+     * @param pembayaran metode pembayaran transaksi
+     */
     public Invoice(String nomorInvoice, Transaksi transaksi, Pembayaran pembayaran) {
         this.nomorInvoice = nomorInvoice;
         this.transaksi = transaksi;
@@ -20,6 +31,8 @@ public class Invoice {
 
     /**
      * Menghasilkan teks rincian struk belanja untuk ditampilkan di GUI Customer.
+     *
+     * @return teks invoice lengkap
      */
     public String cetakStruk() {
         StringBuilder sb = new StringBuilder();
@@ -39,14 +52,29 @@ public class Invoice {
         return sb.toString();
     }
 
+    /**
+     * Mengambil nomor invoice.
+     *
+     * @return nomor invoice
+     */
     public String getId() {
         return nomorInvoice;
     }
 
+    /**
+     * Mengambil transaksi yang dirangkum invoice.
+     *
+     * @return transaksi terkait
+     */
     public Transaksi getTransaksi() {
         return transaksi;
     }
 
+    /**
+     * Mengambil metode pembayaran invoice.
+     *
+     * @return metode pembayaran
+     */
     public Pembayaran getPembayaran() {
         return pembayaran;
 }
