@@ -35,7 +35,11 @@ public class Barang {
     }
 
     public String getNama() {
-    return namaBarang;
+        return namaBarang;
+    }
+
+    public String getId() {
+        return idBarang;
     }
 
     @Override

@@ -38,4 +38,16 @@ public class Invoice {
         sb.append("Status      : LUNAS / DITERIMA\n");
         return sb.toString();
     }
+
+    public String getId() {
+        return nomorInvoice;
+    }
+
+    public Transaksi getTransaksi() {
+        return transaksi;
+    }
+
+    public Pembayaran getPembayaran() {
+        return pembayaran;
+}
 }

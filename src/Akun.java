@@ -44,4 +44,8 @@ public class Akun {
     public void setRole(String role) {
         this.role = role;
     }
+
+    public String getId() {
+    return idAkun;
+}
 }

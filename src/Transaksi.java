@@ -26,4 +26,9 @@ public class Transaksi {
         }
         return total;
     }
+
+
+    public ArrayList<Barang> getBarang() {
+    return barang;
+}
 }
