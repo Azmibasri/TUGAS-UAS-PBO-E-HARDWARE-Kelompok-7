@@ -150,18 +150,6 @@ BRG-02;Mesin Cuci Samsung Front Load;Kebersihan;4200000.0;7
 Perubahan barang melalui menu Admin langsung memperbarui file tersebut.
 
 
-## Kriteria Penilaian
-
-| Bagian | Nilai |
-|---|---:|
-| Ketepatan waktu pengumpulan | 10 |
-| Presentasi | 50 |
-| Abstraction, Polymorphism, Inheritance, dan Encapsulation | 10 |
-| Abstraction/Interface | 10 |
-| Penggunaan Collection | 5 |
-| Penggunaan Exception | 5 |
-| Javadoc dan kerapian source code | 10 |
-
 ## Lisensi
 
 Proyek menggunakan lisensi MIT. Detail tersedia pada [LICENSE](LICENSE).
