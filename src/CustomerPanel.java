@@ -332,7 +332,7 @@ public class CustomerPanel extends JPanel {
         sb.append("Daftar Barang:\n");
 
         double total = 0;
-        if (trx != null && trx.getBarang() != null) {
+        if (trx != null && trx.getBarang() != null) {   
             for (Barang b : trx.getBarang()) {
                 sb.append(String.format("- %-22s Rp %,.0f\n", b.getNama(), b.getHarga()));
                 total += b.getHarga();
