@@ -11,6 +11,11 @@ public class AdminBarangPanel extends JPanel {
     private DefaultTableModel tableModel;
     private JTable tblBarang;
 
+    /**
+     * Membuat panel pengelolaan katalog barang untuk administrator.
+     *
+     * @param adminDriver driver yang menjalankan operasi katalog
+     */
     public AdminBarangPanel(AdminDriver adminDriver) {
         this.adminDriver = adminDriver;
         setLayout(new BorderLayout(12, 12));
@@ -52,6 +57,13 @@ public class AdminBarangPanel extends JPanel {
         // Tabel Daftar Barang
         String[] kolom = {"ID", "Nama Produk", "Kategori", "Harga", "Stok"};
         tableModel = new DefaultTableModel(kolom, 0) {
+            /**
+             * Menentukan apakah sel tabel dapat diedit langsung.
+             *
+             * @param row indeks baris
+             * @param column indeks kolom
+             * @return selalu {@code false}
+             */
             @Override
             public boolean isCellEditable(int row, int column) { return false; }
         };
@@ -72,6 +84,15 @@ public class AdminBarangPanel extends JPanel {
         refreshTabel();
     }
 
+    /**
+     * Menempatkan label dan komponen input pada satu baris formulir.
+     *
+     * @param panel panel formulir
+     * @param gbc batasan tata letak yang digunakan
+     * @param row indeks baris formulir
+     * @param label teks label komponen
+     * @param field komponen input
+     */
     private void tambahField(JPanel panel, GridBagConstraints gbc, int row, String label, JComponent field) {
         gbc.gridx = 0; gbc.gridy = row; gbc.weightx = 0.3;
         panel.add(new JLabel(label), gbc);
@@ -79,6 +100,9 @@ public class AdminBarangPanel extends JPanel {
         panel.add(field, gbc);
     }
 
+    /**
+     * Mengisi formulir dengan data baris katalog yang dipilih.
+     */
     private void isiFormDariTabel() {
         int row = tblBarang.getSelectedRow();
         if (row != -1) {
@@ -91,6 +115,9 @@ public class AdminBarangPanel extends JPanel {
         }
     }
 
+    /**
+     * Memvalidasi formulir dan menambahkan barang baru ke katalog.
+     */
     private void prosesTambah() {
         try {
             String id = txtId.getText().trim();
@@ -117,6 +144,9 @@ public class AdminBarangPanel extends JPanel {
         }
     }
 
+    /**
+     * Memvalidasi formulir dan memperbarui barang yang dipilih.
+     */
     private void prosesEdit() {
         int row = tblBarang.getSelectedRow();
         if (row == -1) {
@@ -139,6 +169,9 @@ public class AdminBarangPanel extends JPanel {
         }
     }
 
+    /**
+     * Meminta konfirmasi lalu menghapus barang yang dipilih.
+     */
     private void prosesHapus() {
         int row = tblBarang.getSelectedRow();
         if (row == -1) {
@@ -153,6 +186,9 @@ public class AdminBarangPanel extends JPanel {
         }
     }
 
+    /**
+     * Mengosongkan formulir dan membatalkan pilihan baris tabel.
+     */
     private void resetForm() {
         txtId.setText("");
         txtId.setEditable(true);
@@ -163,6 +199,9 @@ public class AdminBarangPanel extends JPanel {
         tblBarang.clearSelection();
     }
 
+    /**
+     * Memuat ulang baris tabel dari katalog barang.
+     */
     public void refreshTabel() {
         tableModel.setRowCount(0);
         for (Barang b : adminDriver.listBarang.getBarang()) {
