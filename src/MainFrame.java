@@ -7,7 +7,7 @@ public class MainFrame extends JFrame {
     public MainFrame(Akun akunAktif) {
         this.akunAktif = akunAktif;
 
-        setTitle("Sistem Manajemen Toko Elektronik");
+        setTitle("Sistem Manajemen Toko Elektronik - E-HARDWARE");
         setSize(900, 560);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -18,7 +18,7 @@ public class MainFrame extends JFrame {
         headerPanel.setBackground(new Color(33, 47, 61));
         headerPanel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
 
-        JLabel lblBrand = new JLabel("MANAJEMEN TOKO ELEKTRONIK");
+        JLabel lblBrand = new JLabel("MANAJEMEN TOKO ELEKTRONIK E-HARDWARE");
         lblBrand.setForeground(Color.WHITE);
         lblBrand.setFont(new Font("SansSerif", Font.BOLD, 16));
 
@@ -49,15 +49,10 @@ public class MainFrame extends JFrame {
             tabbedPane.addTab("Konfirmasi Transaksi", panelTransaksi);
             tabbedPane.addTab("Kelola Akun", new AkunPanel());
         } else if (akunAktif instanceof Customer) {
-            // Placeholder sementara untuk modul GUI Customer bagian Khisal
-            JPanel panelBelanja = new JPanel(new BorderLayout());
-            panelBelanja.add(new JLabel("Area Katalog & Keranjang Pelanggan", SwingConstants.CENTER));
+            Customer_driver customerDriver = new Customer_driver((Customer) akunAktif, DataToko.listBarang);
+            CustomerPanel customerPanel = new CustomerPanel(customerDriver, DataToko.daftarTransaksi);
 
-            JPanel panelHistory = new JPanel(new BorderLayout());
-            panelHistory.add(new JLabel("Area History Belanja & Invoice", SwingConstants.CENTER));
-
-            tabbedPane.addTab("Belanja Produk", panelBelanja);
-            tabbedPane.addTab("History Belanja", panelHistory);
+            tabbedPane.addTab("Belanja & Keranjang", customerPanel);
         }
 
         add(headerPanel, BorderLayout.NORTH);
