@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class MainFrame extends JFrame {
     private final Akun akunAktif;
@@ -37,22 +37,27 @@ public class MainFrame extends JFrame {
         headerPanel.add(lblBrand, BorderLayout.WEST);
         headerPanel.add(userPanel, BorderLayout.EAST);
 
-        // Navigasi Tab Utama (Tempat menggabungkan modul anggota kelompok)
+        // Navigasi Tab Utama berdasarkan peran akun yang login
         JTabbedPane tabbedPane = new JTabbedPane();
 
-        // Placeholder untuk modul anggota tim lain
-        JPanel panelBarang = new JPanel(new BorderLayout());
-        panelBarang.add(new JLabel("Area Modul Stok & Data Peralatan Elektronik", SwingConstants.CENTER));
+        if (akunAktif instanceof Admin) {
+            AdminDriver adminDriver = new AdminDriver((Admin) akunAktif, DataToko.listBarang);
+            AdminBarangPanel panelBarang = new AdminBarangPanel(adminDriver);
+            AdminTransaksiPanel panelTransaksi = new AdminTransaksiPanel(adminDriver, panelBarang);
 
-        JPanel panelTransaksi = new JPanel(new BorderLayout());
-        panelTransaksi.add(new JLabel("Area Modul Kasir & Transaksi Penjualan", SwingConstants.CENTER));
-
-        tabbedPane.addTab("Stok Barang", panelBarang);
-        tabbedPane.addTab("Transaksi Kasir", panelTransaksi);
-
-        // Pembatasan hak akses: Hanya Admin yang bisa membuka tab Kelola Akun
-        if ("Admin".equalsIgnoreCase(akunAktif.getRole())) {
+            tabbedPane.addTab("Kelola Barang", panelBarang);
+            tabbedPane.addTab("Konfirmasi Transaksi", panelTransaksi);
             tabbedPane.addTab("Kelola Akun", new AkunPanel());
+        } else if (akunAktif instanceof Customer) {
+            // Placeholder sementara untuk modul GUI Customer bagian Khisal
+            JPanel panelBelanja = new JPanel(new BorderLayout());
+            panelBelanja.add(new JLabel("Area Katalog & Keranjang Pelanggan", SwingConstants.CENTER));
+
+            JPanel panelHistory = new JPanel(new BorderLayout());
+            panelHistory.add(new JLabel("Area History Belanja & Invoice", SwingConstants.CENTER));
+
+            tabbedPane.addTab("Belanja Produk", panelBelanja);
+            tabbedPane.addTab("History Belanja", panelHistory);
         }
 
         add(headerPanel, BorderLayout.NORTH);
